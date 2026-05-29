@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PP369 Trading Assistant - Hỗ trợ học và thực hành phương pháp giao dịch PP369" />
+  <title>PP369 Trading Assistant</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/charts.css" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">369</div>
+      <div class="brand-text">
+        <span class="brand-title">PP369</span>
+        <span class="brand-sub">Trading Assistant</span>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-module="dashboard">
+        <span class="nav-ico">▦</span><span class="nav-label">Dashboard</span>
+      </button>
+      <button class="nav-item" data-module="learning">
+        <span class="nav-ico">✦</span><span class="nav-label">Learning Mode</span>
+      </button>
+      <button class="nav-item" data-module="visualizer">
+        <span class="nav-ico">▤</span><span class="nav-label">Zone Visualizer</span>
+      </button>
+      <button class="nav-item" data-module="simulator">
+        <span class="nav-ico">⟁</span><span class="nav-label">Signal Simulator</span>
+      </button>
+      <button class="nav-item" data-module="journal">
+        <span class="nav-ico">✎</span><span class="nav-label">Trade Journal</span>
+      </button>
+      <button class="nav-item" data-module="checklist">
+        <span class="nav-ico">☑</span><span class="nav-label">SOP Checklist</span>
+      </button>
+      <button class="nav-item" data-module="risk">
+        <span class="nav-ico">⛨</span><span class="nav-label">Risk Control</span>
+      </button>
+      <button class="nav-item" data-module="replay">
+        <span class="nav-ico">▷</span><span class="nav-label">Replay Training</span>
+      </button>
+
+      <div class="nav-sep">Nâng cao</div>
+      <button class="nav-item" data-module="coach">
+        <span class="nav-ico">🧠</span><span class="nav-label">AI Coach</span>
+      </button>
+      <button class="nav-item" data-module="heatmap">
+        <span class="nav-ico">🔥</span><span class="nav-label">Heatmap</span>
+      </button>
+      <button class="nav-item" data-module="autodetect">
+        <span class="nav-ico">⚲</span><span class="nav-label">Auto Detection</span>
+      </button>
+      <button class="nav-item" data-module="analytics">
+        <span class="nav-ico">📈</span><span class="nav-label">Trading Analytics</span>
+      </button>
+
+      <div class="nav-sep">Tài liệu</div>
+      <button class="nav-item" data-module="docs">
+        <span class="nav-ico">📚</span><span class="nav-label">Tài liệu PP369</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="philosophy">
+        <span>"PP369 không dựa trên dự đoán.</span>
+        <span>PP369 dựa trên xác nhận."</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+      <div class="topbar-title" id="topbarTitle">Dashboard</div>
+      <div class="topbar-right">
+        <div class="price-ticker" id="priceTicker">
+          <span class="ticker-label">PRICE</span>
+          <span class="ticker-value" id="tickerValue">--.--</span>
+        </div>
+        <button class="voice-toggle" id="voiceToggle" title="Bật/tắt Voice Alert">🔇</button>
+        <div class="risk-badge" id="riskBadge" title="Trạng thái Risk Control">SAFE</div>
+      </div>
+    </header>
+
+    <main class="content" id="content"><!-- modules render here --></main>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <!-- Vendor libs (xuất PDF / ảnh) -->
+  <script src="js/vendor/html2canvas.min.js"></script>
+  <script src="js/vendor/jspdf.umd.min.js"></script>
+
+  <!-- Scripts (order matters) -->
+  <script src="js/zones.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/checklist.js"></script>
+  <script src="js/risk-control.js"></script>
+  <script src="js/journal.js"></script>
+  <script src="js/simulator.js"></script>
+  <script src="js/replay.js"></script>
+  <script src="js/coach.js"></script>
+  <script src="js/heatmap.js"></script>
+  <script src="js/autodetect.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/docs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

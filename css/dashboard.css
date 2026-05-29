@@ -1,0 +1,137 @@
+/* dashboard.css — styles riêng cho Dashboard, Learning, Journal, Checklist, Risk */
+
+/* Market status */
+.session-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.session-chip {
+  flex: 1; min-width: 90px; text-align: center;
+  padding: 12px 8px; border-radius: 11px;
+  background: var(--bg-2); border: 1px solid var(--border);
+  color: var(--text-dim);
+}
+.session-chip.active { border-color: var(--accent); color: var(--text); background: rgba(45,212,191,.08); box-shadow: var(--glow); }
+.session-chip .s-name { font-weight: 700; font-size: 14px; }
+.session-chip .s-time { font-size: 11px; color: var(--text-mute); }
+.session-note { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+
+.flag-row { display: flex; gap: 10px; margin-top: 14px; }
+.flag { flex: 1; padding: 10px 12px; border-radius: 10px; font-size: 13px; border: 1px solid var(--border); }
+.flag.on { background: rgba(245,158,11,.12); color: var(--warning); border-color: rgba(245,158,11,.4); }
+.flag.off { color: var(--text-mute); }
+
+/* Current zone */
+.zone-display { text-align: center; padding: 10px 0; }
+.zone-price { font-family: var(--mono); font-size: 40px; font-weight: 700; }
+.zone-badge { display: inline-block; margin-top: 8px; padding: 6px 16px; border-radius: 999px; font-weight: 700; letter-spacing: .5px; }
+.zone-meta { display: flex; justify-content: space-around; margin-top: 16px; }
+.zone-meta div { text-align: center; }
+.zone-meta .k { font-size: 11px; color: var(--text-mute); }
+.zone-meta .v { font-family: var(--mono); font-size: 18px; font-weight: 600; margin-top: 2px; }
+
+.state-badge { padding: 8px 18px; border-radius: 12px; font-size: 18px; font-weight: 800; letter-spacing: 1px; }
+.state-HOLD.BUY, .state-SAFE.BUY { background: rgba(34,197,94,.16); color: var(--buy); }
+.state-HOLD.SELL { background: rgba(239,68,68,.16); color: var(--sell); }
+.state-BREACH { background: rgba(255,45,85,.18); color: var(--breach); }
+.state-NEUTRAL { background: var(--panel-2); color: var(--text-dim); }
+
+/* Signal checklist */
+.signal-list { display: flex; flex-direction: column; gap: 10px; }
+.signal-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--border); }
+.signal-item .q { font-size: 14px; }
+.signal-item .a { font-weight: 700; font-size: 13px; }
+.signal-item .a.yes { color: var(--buy); }
+.signal-item .a.no { color: var(--text-mute); }
+
+.price-control { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.price-control input[type=range] { flex: 1; accent-color: var(--accent); }
+
+/* Alerts */
+.alert-stack { display: flex; flex-direction: column; gap: 8px; }
+.alert-line { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: 13px; }
+.alert-line.danger { background: rgba(239,68,68,.12); color: var(--sell); }
+.alert-line.critical { background: rgba(255,45,85,.16); color: var(--breach); }
+.alert-line.warning { background: rgba(245,158,11,.12); color: var(--warning); }
+.alert-line.safe { background: rgba(59,130,246,.12); color: var(--safe); }
+.alert-empty { color: var(--text-mute); font-size: 13px; padding: 8px; }
+
+/* Learning — flashcards */
+.flashcard {
+  perspective: 1200px; height: 280px; cursor: pointer;
+}
+.flashcard-inner { position: relative; width: 100%; height: 100%; transition: transform .5s; transform-style: preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+.flashcard-face {
+  position: absolute; inset: 0; backface-visibility: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  padding: 24px; border-radius: var(--radius); text-align: center;
+  background: linear-gradient(180deg, var(--panel-2), var(--bg-2)); border: 1px solid var(--border-soft);
+}
+.flashcard-face.back { transform: rotateY(180deg); background: linear-gradient(180deg, rgba(45,212,191,.08), var(--bg-2)); border-color: rgba(45,212,191,.3); }
+.flashcard-face .fc-label { font-size: 12px; color: var(--text-mute); letter-spacing: 1px; }
+.flashcard-face .fc-q { font-size: 20px; font-weight: 600; }
+.flashcard-face .fc-a { font-size: 17px; color: var(--accent); line-height: 1.5; }
+.fc-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; }
+.fc-progress { font-size: 13px; color: var(--text-dim); }
+
+/* Quiz */
+.quiz-q { font-size: 18px; font-weight: 600; margin-bottom: 18px; }
+.quiz-opts { display: flex; flex-direction: column; gap: 10px; }
+.quiz-opt {
+  text-align: left; padding: 13px 16px; border-radius: 11px; cursor: pointer;
+  background: var(--bg-2); border: 1px solid var(--border-soft); color: var(--text); font-size: 14px;
+  transition: all .12s ease;
+}
+.quiz-opt:hover { border-color: var(--accent); }
+.quiz-opt.correct { background: rgba(34,197,94,.16); border-color: var(--buy); color: var(--buy); }
+.quiz-opt.wrong { background: rgba(239,68,68,.16); border-color: var(--sell); color: var(--sell); }
+.quiz-opt:disabled { cursor: default; }
+.quiz-score { font-family: var(--mono); font-size: 15px; color: var(--accent); }
+
+/* Memory training */
+.memory-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.memory-row { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--border); }
+.memory-row .mz { font-family: var(--mono); font-weight: 700; font-size: 16px; min-width: 64px; }
+.memory-row input { flex: 1; }
+.memory-row .res { font-size: 18px; width: 24px; text-align: center; }
+
+/* Checklist */
+.check-group { margin-bottom: 18px; }
+.check-group h4 { margin: 0 0 10px; font-size: 13px; color: var(--accent); text-transform: uppercase; letter-spacing: .8px; }
+.check-item { display: flex; align-items: flex-start; gap: 12px; padding: 11px 14px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--border); margin-bottom: 8px; cursor: pointer; }
+.check-item input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; }
+.check-item.checked { border-color: rgba(45,212,191,.4); background: rgba(45,212,191,.06); }
+.check-item .ci-text { font-size: 14px; }
+.check-item .ci-hint { font-size: 12px; color: var(--text-mute); margin-top: 2px; }
+.check-progress-bar { height: 10px; border-radius: 999px; background: var(--bg-2); overflow: hidden; border: 1px solid var(--border); }
+.check-progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #14b8a6); transition: width .3s ease; }
+.verdict-box { margin-top: 16px; padding: 16px; border-radius: 12px; text-align: center; font-weight: 700; font-size: 16px; }
+.verdict-box.go { background: rgba(34,197,94,.14); color: var(--buy); border: 1px solid rgba(34,197,94,.4); }
+.verdict-box.nogo { background: rgba(239,68,68,.14); color: var(--sell); border: 1px solid rgba(239,68,68,.4); }
+
+/* Risk control */
+.rule-card { display: flex; gap: 14px; padding: 16px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--border); margin-bottom: 12px; }
+.rule-card .rule-no { width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-family: var(--mono); background: var(--panel-2); }
+.rule-card.triggered { border-color: var(--breach); background: rgba(255,45,85,.08); }
+.rule-card.triggered .rule-no { background: rgba(255,45,85,.2); color: var(--breach); }
+.rule-card .rule-body h4 { margin: 0 0 4px; font-size: 15px; }
+.rule-card .rule-body p { margin: 0; font-size: 13px; color: var(--text-dim); }
+.rule-status { margin-left: auto; align-self: center; font-size: 12px; font-weight: 700; }
+
+.risk-inputs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.lock-screen { text-align: center; padding: 30px; }
+.lock-screen .lock-ico { font-size: 50px; }
+.lock-screen h3 { color: var(--breach); font-size: 24px; margin: 10px 0; }
+
+/* Journal */
+.perf-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+.perf-card { padding: 16px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--border); text-align: center; }
+.perf-card .pv { font-family: var(--mono); font-size: 26px; font-weight: 700; }
+.perf-card .pl { font-size: 12px; color: var(--text-mute); margin-top: 4px; }
+.journal-empty { text-align: center; padding: 30px; color: var(--text-mute); }
+.tag-win { color: var(--buy); font-weight: 700; }
+.tag-loss { color: var(--sell); font-weight: 700; }
+
+@media (max-width: 980px) {
+  .memory-grid { grid-template-columns: 1fr; }
+  .perf-grid { grid-template-columns: repeat(2, 1fr); }
+  .risk-inputs { grid-template-columns: 1fr; }
+}
