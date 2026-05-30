@@ -5,7 +5,7 @@ HTML + CSS + Vanilla JavaScript (ES6+), **không cần backend**, hoạt động
 
 > "PP369 không dựa trên dự đoán. PP369 dựa trên xác nhận."
 
-## Tính năng (13 module)
+## Tính năng (14 module)
 
 | Module | Mô tả |
 |---|---|
@@ -17,6 +17,7 @@ HTML + CSS + Vanilla JavaScript (ES6+), **không cần backend**, hoạt động
 | **SOP Checklist** | Checklist bắt buộc trước khi vào lệnh |
 | **Risk Control** | 4 quy tắc cứng bảo vệ vốn + khoá nút trade |
 | **Replay Training** | Phát lại dữ liệu giả lập, ra quyết định và chấm điểm phản xạ |
+| **Luyện tập Chart** | Biểu đồ nến kiểu TradingView — XAUUSD **6 tháng** (**M15** gốc, ~17.5k nến), pan/zoom, replay, overlay vùng PP369 |
 | **AI Coach** *(nâng cao)* | Phân tích nhật ký theo SOP / FOMO / "cản tàu" / kỷ luật vốn (rule-based, offline) |
 | **Heatmap** *(nâng cao)* | Cường độ phản ứng & wick rejection theo từng vùng giao thoa |
 | **Auto Detection** *(nâng cao)* | Dán chuỗi giá (close hoặc OHLC) → tự dò vùng, ngưỡng .4/.6, breach và cảnh báo từng nến |
@@ -37,7 +38,7 @@ HTML + CSS + Vanilla JavaScript (ES6+), **không cần backend**, hoạt động
 
 ## Cách chạy
 
-Vì module Replay nạp dữ liệu qua `fetch`, nên chạy qua một web server cục bộ ngay tại thư mục gốc dự án:
+Vì module **Replay** và **Luyện tập Chart** nạp dữ liệu qua `fetch`, nên chạy qua một web server cục bộ ngay tại thư mục gốc dự án:
 
 ```bash
 python3 -m http.server 8099
@@ -64,6 +65,8 @@ Hoặc mở trực tiếp `index.html` bằng trình duyệt — ứng dụng v�
 │   ├── journal.js                 # Trade Journal + xuất PDF/ảnh
 │   ├── simulator.js               # Signal Simulator + bộ vẽ nến CandleChart
 │   ├── replay.js                  # Replay Training
+│   ├── chart-engine.js            # Engine biểu đồ luyện tập (pan/zoom/crosshair)
+│   ├── practice.js                # Luyện tập Chart (6 tháng XAU)
 │   ├── coach.js                   # AI Coach (nâng cao)
 │   ├── heatmap.js                 # Heatmap vùng (nâng cao)
 │   ├── autodetect.js              # Auto Detection (nâng cao)
@@ -74,7 +77,11 @@ Hoặc mở trực tiếp `index.html` bằng trình duyệt — ứng dụng v�
 │       ├── html2canvas.min.js     # Xuất ảnh
 │       └── jspdf.umd.min.js       # Xuất PDF
 ├── data/
-│   └── sample-data.json           # Dữ liệu nến giả lập (Replay)
+│   ├── sample-data.json           # Dữ liệu nến giả lập (Replay)
+│   ├── xau-6m-m15.json            # XAUUSD M15 ~6 tháng (Luyện tập Chart — gốc)
+│   └── xau-6m-h1.json             # XAUUSD H1 ~6 tháng (dự phòng / tổng hợp)
+├── scripts/
+│   └── generate-xau-6m.py         # Tạo lại file dữ liệu 6 tháng
 └── docs/
     ├── PP369 Trading Assistant Web App.md   # Tài liệu đặc tả (nguồn yêu cầu)
     ├── S369.pdf                   # Tài liệu PDF (hiển thị trong module Tài liệu)

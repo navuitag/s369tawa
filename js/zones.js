@@ -45,6 +45,113 @@
     return price - Math.floor(price / 10) * 10; // 0..10
   }
 
+  // ----- Fractal (giá thật: XAU 2652 → block 2600, vị trí 52.4) -----
+  function blockBase(price) {
+    return Math.floor(price / 100) * 100;
+  }
+
+  function relPrice(price) {
+    return price - blockBase(price);
+  }
+
+  function midline44(block) {
+    return block + 44.4;
+  }
+
+  function midline66(block) {
+    return block + 66.6;
+  }
+
+  function detectZoneFractal(price) {
+    return detectZone(relPrice(price));
+  }
+
+  function getZoneFractal(price) {
+    const id = detectZoneFractal(price);
+    if (!id) return null;
+    const z = getZone(id);
+    const base = blockBase(price);
+    return {
+      ...z,
+      base,
+      lowAbs: base + z.low,
+      highAbs: base + z.high,
+      supportAbs: base + z.support,
+      resistanceAbs: base + z.resistance,
+      breachAbs: base + z.breach
+    };
+  }
+
+  function zoneStatusFractal(price, closePrice) {
+    const base = blockBase(price);
+    const r = relPrice(price);
+    const c = closePrice == null ? r : relPrice(closePrice);
+    const st = zoneStatus(r, c);
+    const dec = unitDecimal(c);
+    const mid44 = base + 44.4;
+    const mid66 = base + 66.6;
+    const zf = st.zone ? getZoneFractal(price) : null;
+    return {
+      ...st,
+      base,
+      relPrice: +r.toFixed(2),
+      relClose: +c.toFixed(2),
+      mid44,
+      mid66,
+      zoneFractal: zf
+    };
+  }
+
+  function signalStateFractal(candle, breachCount) {
+    const c = relPrice(candle.c);
+    const h = relPrice(candle.h);
+    const fake = { o: c, h, l: c, c };
+    return signalState(fake, breachCount);
+  }
+
+  function evaluateAlertsFractal(closePrice, ctx) {
+    ctx = ctx || {};
+    const r = relPrice(closePrice);
+    const dec = unitDecimal(r);
+    const z = getZone(detectZone(r));
+    const alerts = [];
+    const push = (code, label, level) => alerts.push({ code, label, level });
+
+    if (z && r > z.breach) push('SELL_INVALIDATED', 'SELL INVALIDATED', 'danger');
+    if (dec < 4.4 - 1e-9 && ctx.context === 'buy-zone') push('BUY_FAILED', 'BUY FAILED', 'danger');
+    if (trendReversal(ctx.breachCount || 0)) push('TREND_REVERSAL', 'TREND REVERSAL', 'danger');
+    if (ctx.lostDailyProfit) push('STOP_TRADING', 'STOP TRADING', 'critical');
+    if (r > 56.6 - 1e-9) push('NO_MORE_SELL', 'NO MORE SELL', 'warning');
+    if (isValidBuy(r) && ctx.wickRejection && ctx.breachSafe) {
+      push('SAFE_BUY', 'SAFE BUY CONFIRMED', 'safe');
+    }
+    const tr = (Math.abs(r - 4.4) < 0.35) || (Math.abs(r - 24.4) < 0.35) ||
+      (Math.abs(r - 44.4) < 0.35) || (Math.abs(r - 74.4) < 0.35);
+    if (tr) push('TRANSITION_ZONE', 'Vùng chuyển giao .4.4', 'warning');
+    return alerts;
+  }
+
+  /** Vùng PP369 trong khoảng giá [min,max] (để vẽ overlay biểu đồ). */
+  function zonesInRange(minP, maxP) {
+    const out = [];
+    const b0 = blockBase(minP) - 100;
+    const b1 = blockBase(maxP) + 200;
+    for (let base = b0; base <= b1; base += 100) {
+      ZONES.forEach((z) => {
+        out.push({
+          ...z,
+          base,
+          lowAbs: base + z.low,
+          highAbs: base + z.high,
+          breachAbs: base + z.breach,
+          supportAbs: base + z.support,
+          resistanceAbs: base + z.resistance
+        });
+      });
+    }
+    return out.filter((z) => z.highAbs >= minP - 5 && z.lowAbs <= maxP + 5);
+  }
+
   // ----- Quy tắc xác nhận -----
   // Buy hợp lệ khi đóng nến trên mức .4 của đơn vị (vd 44.4).
   function isValidBuy(closePrice) {
@@ -209,6 +316,16 @@
     getZone,
     nearestBorder,
     unitDecimal,
+    blockBase,
+    relPrice,
+    midline44,
+    midline66,
+    detectZoneFractal,
+    getZoneFractal,
+    zoneStatusFractal,
+    signalStateFractal,
+    evaluateAlertsFractal,
+    zonesInRange,
     isValidBuy,
     isValidSell,
     trendReversal,
